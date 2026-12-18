@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow CI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">TaskFlow<span class="brand-sub">CI</span></a>
+    <div class="build-badge" id="build-badge" data-state="loading" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="build-text">Connecting</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="masthead">
+      <p class="label">Issue tracker / Vol. 01</p>
+      <h1>Tasks &amp;<br>Bugs, in order.</h1>
+      <p class="lede">A deliberately small tracker, shipped through GitHub, Jenkins and Docker on every push.</p>
+    </section>
+
+    <section class="compose" aria-labelledby="compose-title">
+      <h2 id="compose-title" class="label">New entry</h2>
+      <form id="task-form" class="compose-form" autocomplete="off">
+        <label class="visually-hidden" for="task-title">Title</label>
+        <input id="task-title" name="title" type="text" maxlength="200" placeholder="Describe the task or bug" required>
+        <label class="visually-hidden" for="task-type">Type</label>
+        <select id="task-type" name="type">
+          <option value="task">Task</option>
+          <option value="bug">Bug</option>
+        </select>
+        <button type="submit">Add entry</button>
+      </form>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </section>
+
+    <section class="ledger" aria-labelledby="ledger-title">
+      <div class="ledger-head">
+        <h2 id="ledger-title">Open ledger</h2>
+        <nav class="filters" id="filters" aria-label="Filter by status">
+          <button type="button" class="filter is-active" data-filter="all">All</button>
+          <button type="button" class="filter" data-filter="todo">To do</button>
+          <button type="button" class="filter" data-filter="in-progress">In progress</button>
+          <button type="button" class="filter" data-filter="done">Done</button>
+        </nav>
+      </div>
+      <p class="label" id="summary">0 entries</p>
+      <ul class="rows" id="task-list"></ul>
+      <p class="empty" id="empty" hidden>Nothing logged yet. Add the first entry above.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="label">GET /health</span>
+    <span class="label" id="footer-meta">--</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

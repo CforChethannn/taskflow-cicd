@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.npm
+coverage
+.git
+.gitignore
+.env
+tests
+Jenkinsfile
+Dockerfile
+.dockerignore
+README.md
+slack.json
